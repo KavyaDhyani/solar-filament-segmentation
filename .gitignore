@@ -21,3 +21,6 @@ report/build/
 *.zip
 *:Zone.Identifier
 !submission/submission.csv
+
+# arXiv version of the report (kept local, not published in this repo)
+arxiv/
