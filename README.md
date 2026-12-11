@@ -93,7 +93,7 @@ report/                technical report (report.pdf) with its LaTeX source and f
 
 1. The two runs' maps are upsampled to 2048 px and averaged.
 2. Candidates are connected components of `p > 0.5` inside the disk that reach `p > 0.6` somewhere,
-   have at least 50 px and a mean r/R below 0.95; components closer than 8 px are linked into one instance.
+   have at least 50 px and a mean r/R below 0.95; components whose 8 px dilations touch (gaps of up to 16 px) are linked into one instance.
 3. **Keep rule.** Every submitted instance adds 0.5 to the PQ denominator; a hit adds its IoU to the
    numerator and turns a miss into a match. A candidate is therefore worth submitting when its expected
    IoU-weighted hit rate, averaged over the image's experts, exceeds PQ/2. A LightGBM regressor predicts
@@ -122,7 +122,7 @@ python dev/build_post_notebook.py --source <kernel of run 1> --source <kernel of
 ```
 
 or directly with `filseg.train.run(Config(...))` and the post-processing notebook. Training one run takes
-about 2.7 (1024 px) to 4.5 hours (1536 px) on 2 x T4 (the 5 folds are split across the two GPUs).
+about 2.7 (1024 px) to 3.9 hours (1536 px) on 2 x T4, including out-of-fold and test prediction (the 5 folds are split across the two GPUs).
 
 ## Data use
 
